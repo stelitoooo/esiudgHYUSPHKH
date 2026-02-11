@@ -1,0 +1,49 @@
+import streamlit as st
+
+st.title("Мини тест с 5 въпроса")
+
+# Въпрос 1
+st.write("1. Обичаш ли Python?")
+q1 = st.radio("Избери отговор:", ("да", "не"))
+
+if q1 == "да":
+    st.success("Супер!")
+else:
+    st.warning("Ще го харесаш!")
+
+# Въпрос 2
+st.write("2. Въведи число:")
+q2 = st.number_input("Число:", step=1)
+
+if q2 > 10:
+    st.write("Голямо число")
+else:
+    st.write("Малко число")
+
+# Въпрос 3
+st.write("3. Колко е 5 × 5?")
+q3 = st.number_input("Отговор:", step=1, key="q3")
+
+if st.button("Провери въпрос 3"):
+    if q3 == 25:
+        st.success("Вярно!")
+    else:
+        st.error("Грешно!")
+
+# Въпрос 4
+st.write("4. Как се казва столицата на България?")
+q4 = st.text_input("Твоят отговор:")
+
+if q4.lower() == "софия":
+    st.success("Правилно!")
+elif q4:
+    st.error("Грешен отговор!")
+
+# Въпрос 5
+st.write("5. На колко години си?")
+q5 = st.number_input("Възраст:", min_value=0, max_value=120, key="age")
+
+if q5 >= 18:
+    st.write("Ти си пълнолетен.")
+elif q5 > 0:
+    st.write("Ти не си пълнолетен.")
